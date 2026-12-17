@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BIG CE • Mon budget Premium
  * Description: Tickets de caisse, budget en F CFP, fidélité et lecteur de codes pour les membres Premium.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires at least: 6.3
  * Requires PHP: 8.0
  * Author: BIG CE
@@ -12,7 +12,7 @@
 namespace BigCE\Budget;
 defined('ABSPATH') || exit;
 
-const VERSION = '1.0.2';
+const VERSION = '1.0.3';
 const SETTINGS = 'bigce_budget_settings';
 const SHORTCODE = 'bigce_budget';
 const ROLE = 'bigce_premium';
@@ -125,15 +125,15 @@ function render_app(): string {
     $s = settings();
     if (!premium()) {
         // Écran simple qui hérite des polices du thème. Le menu du site reste le lien de retour.
-        $html = '<section class="bce-locked" style="max-width:520px;padding:32px;margin:32px auto;background:#f2f8f6;border-radius:22px;color:#123837;line-height:1.5"><strong>BIG CE · PREMIUM</strong><h2>'.esc_html($s['title']).'</h2>';
+        $html = '<section class="bce-locked" style="max-width:520px;padding:32px;margin:32px auto;background:#fff;border-radius:26px;box-shadow:0 26px 50px -34px rgba(6,34,89,.55);color:#0C2350;line-height:1.5"><strong style="display:inline-block;padding:4px 12px;border-radius:999px;background:#FFC72C;color:#0C2350;font-size:12px;letter-spacing:.06em">BIG CE · PREMIUM</strong><h2 style="margin:14px 0 8px">'.esc_html($s['title']).'</h2>';
         if (!is_user_logged_in()) {
-            $html .= '<p>'.esc_html($s['locked']).'</p><p><a style="color:#006653;font-weight:700" href="'.esc_url(wp_login_url(get_permalink())).'">Se connecter</a></p>';
+            $html .= '<p>'.esc_html($s['locked']).'</p><p style="margin:20px 0 0"><a style="display:inline-block;padding:12px 24px;border-radius:999px;background:#0C2350;color:#fff;font-weight:800;text-decoration:none" href="'.esc_url(wp_login_url(get_permalink())).'">Se connecter</a></p>';
         } elseif ($s['test']) {
             $html .= '<p>Mon budget arrive bientôt pour les membres Premium.</p>';
         } else {
             $html .= '<p>Cet espace est réservé aux membres Premium.</p>';
         }
-        if ($s['join']) $html .= '<p><a style="color:#006653" href="'.esc_url($s['join']).'">Découvrir BIG CE Premium</a></p>';
+        if ($s['join']) $html .= '<p><a style="color:#0B3C8C;font-weight:700" href="'.esc_url($s['join']).'">Découvrir BIG CE Premium</a></p>';
         if ($s['standalone'] && own_page()) $html .= '<p><a href="'.esc_url(home_url('/')).'">Retour au site</a></p>';
         return $html.'</section>';
     }

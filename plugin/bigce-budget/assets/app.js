@@ -6,9 +6,9 @@
   const btn = (action,content,cls='',label='') => `<button type="button" data-act="${esc(action)}" class="${cls}" ${label?'aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${content}</button>`;
   const catStyles = {
     groceries:['ShoppingBasket','#109b80','#e2f6ee'], food:['Utensils','#f59660','#fff0e5'],
-    transport:['Car','#4289d8','#e8f2ff'],home:['House','#9874d1','#f2ecfb'],
-    health:['HeartPulse','#d85883','#ffecf4'],leisure:['Ticket','#e5b437','#fff5d9'],
-    shopping:['ShoppingBag','#4dbcc4','#dff7fa'],other:['Shapes','#8994a1','#eef2f4']
+    transport:['Car','#0B3C8C','#E6EDF8'],home:['House','#9874d1','#f2ecfb'],
+    health:['HeartPulse','#d85883','#ffecf4'],leisure:['Ticket','#B07A00','#FFF4D1'],
+    shopping:['ShoppingBag','#0A8597','#EAF7F9'],other:['Shapes','#6F7C99','#EEF1F7']
   };
   const cap = t=>t.charAt(0).toUpperCase()+t.slice(1);
   const monthLabel = month=>cap(new Date(month+'-15T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));
@@ -17,29 +17,29 @@
   const dateInMonth = (month,delta) => {
     const d = new Date(month+'-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth()+delta); return d.toISOString().slice(0,7);
   };
-  const mark = `<svg viewBox="0 0 38 38" width="35" height="35" aria-hidden="true">${[0,72,144,216,288].map((a,i)=>`<path transform="rotate(${a} 19 19)" fill="${['#0a9277','#11b792','#26c89e','#0ea582','#006759'][i]}" d="M18.4 18.7C11.6 13 11.3 3.3 17.1 1.3c7.5-2.3 11.5 8.4 1.3 17.4"/>`).join('')}<circle cx="19" cy="19" r="4.1" fill="#ffce64"/></svg>`;
+  const mark = `<svg viewBox="0 0 38 38" width="35" height="35" aria-hidden="true">${[0,72,144,216,288].map((a,i)=>`<path transform="rotate(${a} 19 19)" fill="${['#0B3C8C','#18C2D6','#8BE9EE','#1F6DB0','#0C2350'][i]}" d="M18.4 18.7C11.6 13 11.3 3.3 17.1 1.3c7.5-2.3 11.5 8.4 1.3 17.4"/>`).join('')}<circle cx="19" cy="19" r="4.1" fill="#FFC72C"/></svg>`;
   // Lagon et reliefs dessinés pour le bandeau de budget.
   const landscape = `<svg class="lagoon" aria-hidden="true" viewBox="0 0 410 218" preserveAspectRatio="xMaxYMid slice">
-  <defs><linearGradient id="sky" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#07685e"/><stop offset=".52" stop-color="#138a7d"/><stop offset="1" stop-color="#52c9a6"/></linearGradient>
-  <linearGradient id="sea" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#096b60"/><stop offset="1" stop-color="#19afa0"/></linearGradient>
-  <linearGradient id="sun" x1="0" x2="0" y2="1"><stop stop-color="#fff2bc"/><stop offset="1" stop-color="#ffc766"/></linearGradient>
-  <linearGradient id="veil"><stop stop-color="#06665c"/><stop offset=".45" stop-color="#06665c" stop-opacity=".4"/><stop offset="1" stop-color="#06665c" stop-opacity="0"/></linearGradient></defs>
+  <defs><linearGradient id="sky" x1="0" y1="1" x2="1" y2=".2"><stop stop-color="#062259"/><stop offset=".52" stop-color="#0B3C8C"/><stop offset="1" stop-color="#2FA9D6"/></linearGradient>
+  <linearGradient id="sea" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0B3C8C"/><stop offset="1" stop-color="#18C2D6"/></linearGradient>
+  <linearGradient id="sun" x1="0" x2="0" y2="1"><stop stop-color="#fff2bc"/><stop offset="1" stop-color="#FFC72C"/></linearGradient>
+  <linearGradient id="veil"><stop stop-color="#0C2350"/><stop offset=".45" stop-color="#0C2350" stop-opacity=".4"/><stop offset="1" stop-color="#0C2350" stop-opacity="0"/></linearGradient></defs>
   <path fill="url(#sky)" d="M0 0h410v218H0z"/><circle fill="#fdffca" opacity=".095" cx="299" cy="78" r="77"/><circle fill="#fffcc1" opacity=".14" cx="299" cy="78" r="58"/><circle fill="url(#sun)" cx="299" cy="78" r="40"/>
-  <g fill="none" stroke="#e1fff0" opacity=".77" stroke-linecap="round" stroke-width="1.7"><path d="M183 59q7-3 12 2 2-7 10-8M212 40q6-1 9 2 1-5 8-6M226 62q5-2 9 1 1-4 6-5"/></g>
-  <path fill="#35ac98" d="M77 139l75-30 17-22 6 5 17-8 19 19 13-3 26-19 8-17 9 6 8 17 23 14 14-6 35 28 63-28v62H77Z"/>
-  <path fill="#148675" d="M112 152l55-37 32-14 20-19 7 5 10-4 10-24 8-5 6 4 10 18 22 10 16 20 15-4 27 13 60-48v91Z"/>
-  <path fill="#269a84" d="M254 54l6 4 10 18 22 10 16 20 15-4 27 13 60-48v75l-73-16-42 8-18-25-12-7-7-25Z"/>
-  <path fill="#0b7067" d="M102 150l61-24 22-23 5 1 10-18 4-1 9 16 22-2 11-11 13 23 30 13 18-9 15-12 4-7 12-6 13-9 8-12 7 1 14-24 6-3 11 13 13-5v106Z"/>
-  <path fill="#085c56" d="M121 158l51-28 52-14 38 16 27 9 38-24 36-20 47-26v90z"/>
-  <path fill="url(#sea)" d="M0 144h410v74H0z"/><path fill="#84e2c4" opacity=".7" d="M186 144h224v3l-109 1-24 2-75-1z"/>
-  <path fill="#efffec" opacity=".56" d="M295 153h45l-33 2zm-63 7h78l-45 2zm100 4h57l-45 2zm-58 8h82l-53 2zm-26 13h80l-42 2z"/>
-  <path fill="#07534e" d="M410 135l-29 6-30 2 15-4 20-4 24-18z"/>
-  <g transform="translate(318 126)"><path d="M0 35l1-34" stroke="#074e4d" stroke-width="1.6"/><path d="M-2 5l-14 25h14z" fill="#fff7cc"/><path d="M4 9l12 20H4z" fill="#ffbe6b"/><path d="M-22 32h45l-8 5h-31z" fill="#064c47"/></g>
-  <path d="M348 218q29-37 62-39v39z" fill="#064f4c"/>
-  <g fill="#054943"><path d="M407 199q6-67-25-109 37 36 38 103z"/><path d="M384 92q-14-27-47-11 20-3 30 6-28-1-34 20 18-14 42-12-22 11-19 36 8-19 27-32-7 26 7 40-6-19-2-39 7 18 28 24l-19-27q9-1 20 7l-2-17-21 2 20-25q-26 1-30 21-3-24-29-30 18 16 22 34z"/></g>
+  <g fill="none" stroke="#E6FAFD" opacity=".77" stroke-linecap="round" stroke-width="1.7"><path d="M183 59q7-3 12 2 2-7 10-8M212 40q6-1 9 2 1-5 8-6M226 62q5-2 9 1 1-4 6-5"/></g>
+  <path fill="#2A78B8" d="M77 139l75-30 17-22 6 5 17-8 19 19 13-3 26-19 8-17 9 6 8 17 23 14 14-6 35 28 63-28v62H77Z"/>
+  <path fill="#145FA0" d="M112 152l55-37 32-14 20-19 7 5 10-4 10-24 8-5 6 4 10 18 22 10 16 20 15-4 27 13 60-48v91Z"/>
+  <path fill="#1F6DB0" d="M254 54l6 4 10 18 22 10 16 20 15-4 27 13 60-48v75l-73-16-42 8-18-25-12-7-7-25Z"/>
+  <path fill="#0E4C93" d="M102 150l61-24 22-23 5 1 10-18 4-1 9 16 22-2 11-11 13 23 30 13 18-9 15-12 4-7 12-6 13-9 8-12 7 1 14-24 6-3 11 13 13-5v106Z"/>
+  <path fill="#0B3C8C" d="M121 158l51-28 52-14 38 16 27 9 38-24 36-20 47-26v90z"/>
+  <path fill="url(#sea)" d="M0 144h410v74H0z"/><path fill="#8BE9EE" opacity=".7" d="M186 144h224v3l-109 1-24 2-75-1z"/>
+  <path fill="#F2FDFF" opacity=".56" d="M295 153h45l-33 2zm-63 7h78l-45 2zm100 4h57l-45 2zm-58 8h82l-53 2zm-26 13h80l-42 2z"/>
+  <path fill="#0A2F6E" d="M410 135l-29 6-30 2 15-4 20-4 24-18z"/>
+  <g transform="translate(318 126)"><path d="M0 35l1-34" stroke="#0A2F6E" stroke-width="1.6"/><path d="M-2 5l-14 25h14z" fill="#fff7cc"/><path d="M4 9l12 20H4z" fill="#FFC72C"/><path d="M-22 32h45l-8 5h-31z" fill="#0C2350"/></g>
+  <path d="M348 218q29-37 62-39v39z" fill="#0A2C66"/>
+  <g fill="#062259"><path d="M407 199q6-67-25-109 37 36 38 103z"/><path d="M384 92q-14-27-47-11 20-3 30 6-28-1-34 20 18-14 42-12-22 11-19 36 8-19 27-32-7 26 7 40-6-19-2-39 7 18 28 24l-19-27q9-1 20 7l-2-17-21 2 20-25q-26 1-30 21-3-24-29-30 18 16 22 34z"/></g>
   <path fill="url(#veil)" d="M0 0h262v218H0z"/></svg>`;
   const reward = {
-    savings:`<svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#e1f7eb"/><g transform="rotate(-13 32 32)"><rect x="14" y="19" width="35" height="26" rx="6" fill="#097c5e"/><path d="M17 19l25-3 1 7H17Z" fill="#80e6b1"/><rect x="14" y="23" width="37" height="24" rx="6" fill="#1ab989"/><rect x="35" y="29" width="17" height="11" rx="4" fill="#076554"/><circle fill="#fff" cx="40" cy="34.5" r="1.8"/></g><circle cx="43" cy="16" r="9.3" fill="#ffd46b" stroke="#fff8dd" stroke-width="2"/><path d="M43 12v8m-3-5h6" stroke="#c8851e" stroke-width="2" stroke-linecap="round"/></svg>`,
+    savings:`<svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#EAF7F9"/><g transform="rotate(-13 32 32)"><rect x="14" y="19" width="35" height="26" rx="6" fill="#0B3C8C"/><path d="M17 19l25-3 1 7H17Z" fill="#8BE9EE"/><rect x="14" y="23" width="37" height="24" rx="6" fill="#18C2D6"/><rect x="35" y="29" width="17" height="11" rx="4" fill="#0C2350"/><circle fill="#fff" cx="40" cy="34.5" r="1.8"/></g><circle cx="43" cy="16" r="9.3" fill="#ffd46b" stroke="#fff8dd" stroke-width="2"/><path d="M43 12v8m-3-5h6" stroke="#c8851e" stroke-width="2" stroke-linecap="round"/></svg>`,
     points:`<svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff3d4"/><path d="M20 54l2-22 14 2 7 19-12-5z" fill="#f3833d"/><path d="M24 32h9v17l-5-3-6 4z" fill="#ffad4f"/><circle cx="32" cy="28" r="18" fill="#e6a03d"/><circle cx="32" cy="26" r="18" fill="#ffd569"/><circle cx="32" cy="26" r="14" fill="#ffb931" stroke="#ffe99e" stroke-width="2"/><path fill="#fff9db" d="M32 15l3.3 7 8 1-5.9 5.8 1.5 8-6.9-4-7 4 1.4-8-5.7-5.8 8-1z"/></svg>`
   };
 
@@ -108,7 +108,7 @@
         <div class="eyeline">Dépenses du mois ${btn('eye',icon(state.hidden?'EyeOff':'Eye',18),'eye',state.hidden?'Afficher les montants':'Masquer les montants')}</div>
         <div class="bigmoney">${money(used,'F CFP')}</div>
         ${d.budget?`<div class="meter"><div class="row"><span>Budget de ${money(d.budget)}</span>${btn('budget',icon('Pencil',14),'edit','Modifier le budget')}</div>
-          <div class="track"><i style="width:${Math.min(ratio,100)}%;background:${remaining<0?'#ffb58a':'#91efc9'}"></i></div>
+          <div class="track"><i style="width:${Math.min(ratio,100)}%;background:${remaining<0?'#ffb58a':'#8BE9EE'}"></i></div>
           <div class="row"><span class="light">${remaining<0?'Dépassement de ':''}<b>${money(Math.abs(remaining))}</b>${remaining<0?'':' restants'}</span><b>${state.hidden?'':ratio+' %'}</b></div></div>`:
         btn('budget',icon('Plus',17)+'Définir mon budget','ghost')}</div></section>`;
     }
@@ -149,7 +149,7 @@
         return arc;
       }).join('');
       return `<section class="paper chart"><h2>Par catégorie</h2><div class="graphic">
-        <div class="ring"><svg width="100%" viewBox="0 0 144 144" aria-hidden="true">${arcs||'<circle cx="72" cy="72" r="60" fill="none" stroke="#e8efee" stroke-width="16"/>'}</svg>
+        <div class="ring"><svg width="100%" viewBox="0 0 144 144" aria-hidden="true">${arcs||'<circle cx="72" cy="72" r="60" fill="none" stroke="#E6EBF3" stroke-width="16"/>'}</svg>
           <div><strong>${d.summary.count}</strong>ticket${d.summary.count>1?'s':''}</div></div>
         <div class="legend">${rows.map(([k,v])=>btn('category:'+k,`<i style="background:${catStyles[k][1]}"></i>${esc(cats[k])}<b>${money(v.amount)}</b>`,'legendrow')).join('')||'<p>La répartition apparaîtra dès le premier ticket.</p>'}</div></div>
         ${rows.some(([,v])=>v.amount<0)?'<small>Le cercle représente les catégories dont le solde est positif.</small>':''}</section>`;

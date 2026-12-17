@@ -1,7 +1,7 @@
 === BIG CE · Mon budget Premium ===
 Requires at least: 6.3
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 
 Espace personnel en F CFP pour les membres Premium. Les photos des tickets, le texte brut et les valeurs des codes restent dans le navigateur. Le serveur rapproche l’enseigne de l’annuaire et enregistre les champs du ticket après confirmation.
@@ -56,6 +56,12 @@ Les outils WordPress d’export et d’effacement des données personnelles int�
 Les notices des dépendances se trouvent dans assets/vendor et assets/lucide.txt.
 
 == Journal des modifications ==
+
+= 1.0.3 =
+* Couleurs accordées au site big-ce.pf : bleu marine, bleu profond, lagon et jaune soleil sur fond sable.
+* Bouton « Scanner » jaune soleil comme les boutons principaux du site, boutons en pilule, cartes blanches à ombre bleutée.
+* Bandeau du budget redessiné en lagon bleu, écran de connexion et page plein écran aux couleurs du site.
+* Contraste renforcé des icônes Shopping, Loisirs, Autres et des chevrons (au moins 3:1).
 
 = 1.0.2 =
 * Mode test activé par défaut, avec liste de comptes testeurs et bandeau dans l’application.
